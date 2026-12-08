@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* Sistema de diseño v3 (docs/diseno/tokens.json) */
+@theme {
+    --font-sans: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+
+    --color-medianoche: #111844;
+    --color-medianoche-profundo: #0B1030;
+    --color-indigo: #4B5694;
+    --color-indigo-suave: #E3E6F3;
+    --color-pizarra: #7288AE;
+    --color-pizarra-suave: #E2E7F0;
+    --color-crema: #EAE0CF;
+    --color-crema-claro: #F5EFE4;
+    --color-oro: #EAD292;
+    --color-oro-suave: #F7EDCF;
+    --color-texto: #4B4038;
+    --color-linea-suave: #DED3C0;
+
+    --color-exito: #1E6B3A;
+    --color-exito-fondo: #DCEFD9;
+    --color-error: #A3261F;
+    --color-error-fondo: #F6DAD6;
+    --color-pendiente: #7A4E00;
+    --color-pendiente-fondo: #F7E7C1;
+    --color-neutro: #55524C;
+    --color-neutro-fondo: #E6E1D8;
+
+    --radius-boton: 10px;
+    --radius-tarjeta: 16px;
+    --radius-foto: 14px;
+
+    --shadow-sello: 0 3px 0 #111844;
+    --shadow-sello-alto: 0 5px 0 #111844;
+    --shadow-tarjeta-hover: 0 14px 28px -12px #11184459;
+    --shadow-flotante: 0 18px 40px -16px #0B103080;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+/* Piezas del sistema de diseño */
+@layer components {
+    .btn-primario {
+        @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-boton border-2 border-medianoche bg-oro px-6 font-display font-bold text-medianoche shadow-sello transition hover:-translate-y-0.5 hover:shadow-sello-alto focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo;
+    }
+    .btn-secundario {
+        @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-boton border-2 border-indigo bg-white px-5 font-medium text-indigo transition hover:bg-indigo-suave focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo;
+    }
+    .btn-peligro {
+        @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-boton border-2 border-error bg-white px-4 font-medium text-error transition hover:bg-error-fondo;
+    }
+    .etiqueta {
+        @apply mb-1 block font-medium text-medianoche;
+    }
+    .campo {
+        @apply min-h-[48px] w-full rounded-boton border border-linea-suave bg-white px-3 py-2 text-texto focus:border-indigo focus:outline-2 focus:outline-indigo-suave;
+    }
+    .tarjeta {
+        @apply rounded-tarjeta border border-linea-suave bg-white p-5;
+    }
+    .titulo-seccion {
+        @apply font-display text-2xl font-bold text-medianoche md:text-3xl;
+    }
+}
