@@ -20,34 +20,39 @@
         </div>
     @endif
 
-    <header class="bg-medianoche text-crema">
-        <nav class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-6" aria-label="Principal">
-            <a href="{{ route('inicio') }}" class="flex items-center gap-2 font-display text-xl font-extrabold">
-                <img src="{{ asset('favicon.svg') }}" alt="" class="size-9">
-                JFRTrabajos
+    <header>
+        <div class="jfr-nav">
+            <a href="{{ route('inicio') }}" class="jfr-nav-logo" aria-label="JFR Trabajos, ir al inicio">
+                <img src="{{ asset('favicon.svg') }}" alt="">
+                <span>JFR <b>Trabajos</b></span>
             </a>
-            <div class="flex flex-wrap items-center gap-1 md:gap-2">
-                <a href="{{ route('vacantes.index') }}" class="rounded-boton px-3 py-2 hover:bg-white/10 {{ request()->routeIs('vacantes.*') ? 'text-oro' : '' }}">Vacantes</a>
+            <nav aria-label="Principal">
+                <ul>
+                    <li><a href="{{ route('inicio') }}" class="jfr-nav-link" @if (request()->routeIs('inicio')) aria-current="page" @endif>Inicio</a></li>
+                    <li><a href="{{ route('vacantes.index') }}" class="jfr-nav-link" @if (request()->routeIs('vacantes.*')) aria-current="page" @endif>Vacantes</a></li>
+                    @auth
+                        @if (auth()->user()->esEmpleador())
+                            <li><a href="{{ route('empleador.vacantes.index') }}" class="jfr-nav-link" @if (request()->routeIs('empleador.*')) aria-current="page" @endif>Mis vacantes</a></li>
+                        @endif
+                        @if (auth()->user()->esAdministrador())
+                            <li><a href="{{ route('admin.panel') }}" class="jfr-nav-link" @if (request()->routeIs('admin.*')) aria-current="page" @endif>Administración</a></li>
+                        @endif
+                    @endauth
+                </ul>
+            </nav>
+            <div class="jfr-nav-acciones">
                 @auth
-                    @if (auth()->user()->esEmpleador())
-                        <a href="{{ route('empleador.vacantes.index') }}" class="rounded-boton px-3 py-2 hover:bg-white/10 {{ request()->routeIs('empleador.*') ? 'text-oro' : '' }}">Mis vacantes</a>
-                    @endif
-                    @if (auth()->user()->esAdministrador())
-                        <a href="{{ route('admin.panel') }}" class="rounded-boton px-3 py-2 hover:bg-white/10 {{ request()->routeIs('admin.*') ? 'text-oro' : '' }}">Administración</a>
-                    @endif
                     <form method="POST" action="{{ route('salir') }}">
                         @csrf
-                        <button class="inline-flex items-center gap-1 rounded-boton px-3 py-2 hover:bg-white/10" title="Cerrar sesión de {{ auth()->user()->nombre }}">
-                            <span class="material-symbols-outlined" aria-hidden="true">logout</span> Salir
+                        <button class="jfr-btn jfr-btn-secundario jfr-en-oscuro" title="Cerrar sesión de {{ auth()->user()->nombre }}">
+                            <span class="jfr-icon" aria-hidden="true">logout</span><span>Salir</span>
                         </button>
                     </form>
                 @else
-                    <a href="{{ route('entrar') }}" class="inline-flex min-h-[44px] items-center gap-1 rounded-boton bg-oro px-4 font-medium text-medianoche">
-                        <span class="material-symbols-outlined" aria-hidden="true">login</span> Entrar
-                    </a>
+                    <a href="{{ route('entrar') }}" class="jfr-btn jfr-btn-principal jfr-en-oscuro"><span class="jfr-icon" aria-hidden="true">login</span><span>Entrar</span></a>
                 @endauth
             </div>
-        </nav>
+        </div>
     </header>
 
     <main id="contenido" class="flex-1">
@@ -63,10 +68,31 @@
         {{ $slot }}
     </main>
 
-    <footer class="mt-16 bg-medianoche-profundo text-crema">
-        <div class="mx-auto flex max-w-[1280px] flex-col gap-2 px-4 py-8 text-sm md:flex-row md:items-center md:justify-between md:px-6">
-            <p><strong class="font-display text-oro">JFRTrabajos</strong> · Justo, Fácil y Rápido. Trabajos de oficio en Ocosingo, Chiapas.</p>
-            <p>Proyecto integrador · Universidad Tecnológica de la Selva · {{ now()->year }}</p>
+    <footer class="jfr-pie {{ request()->routeIs('inicio') ? '' : 'mt-16' }}">
+        <div class="jfr-pie-in">
+            <div>
+                <a href="{{ route('inicio') }}" class="jfr-nav-logo" aria-label="JFR Trabajos, ir al inicio">
+                    <img src="{{ asset('favicon.svg') }}" alt="" style="height:36px;width:36px">
+                    <span>JFR <b>Trabajos</b></span>
+                </a>
+                <p>Justo, fácil y rápido: trabajo cerca de ti en Ocosingo, Chiapas.</p>
+            </div>
+            <div>
+                <h3>Plataforma</h3>
+                <ul>
+                    <li><a href="{{ route('vacantes.index') }}">Vacantes</a></li>
+                    <li><a href="{{ route('empleador.vacantes.create') }}">Publicar vacante</a></li>
+                    <li><a href="{{ route('entrar') }}">Entrar</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Proyecto</h3>
+                <ul>
+                    <li>Proyecto integrador</li>
+                    <li>Universidad Tecnológica de la Selva</li>
+                    <li>&copy; {{ now()->year }}</li>
+                </ul>
+            </div>
         </div>
     </footer>
 </body>

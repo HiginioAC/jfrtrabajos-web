@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
@@ -16,6 +17,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Fechas relativas en español ("hace 2 horas").
+        Carbon::setLocale(config('app.locale'));
+
         // Rutas en español: /mis-vacantes/crear y /mis-vacantes/{vacante}/editar
         Route::resourceVerbs(['create' => 'crear', 'edit' => 'editar']);
 
